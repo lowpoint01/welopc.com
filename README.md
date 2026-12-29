@@ -1,8 +1,16 @@
 <h1 align="center"><img src="docs/readme/cover.svg" width="100%" alt="WelOPC"/></h1>
 
+<p align="center"><b>简体中文</b>　 /　 <a href="README_EN.md">English</a></p>
+
 <p align="center"><strong>把 RSS、GitHub 和技术社区里的重复报道合并成一份 AI 日报，按独立开发者关心的场景筛选工具。</strong></p>
 
 <p align="center"><a href="#本地运行后端">快速开始</a>　·　<a href="#界面预览">场景包</a>　·　<a href="#筛选策略">筛选规则</a>　·　<a href="#生产部署参考">部署</a>　·　<a href="LICENSE">MIT</a></p>
+
+## 界面预览
+
+![WelOPC · 从场景包到输出样例](docs/readme/demo.gif)
+
+*浏览场景包、五步工作流和交付样例。画面来自仓库自带的场景包页面，未执行安装或向外部系统发送数据。* [查看静态图](docs/readme/preview.png)
 
 | 你想知道 | 从这里看 |
 | --- | --- |
@@ -32,12 +40,6 @@ Windows PowerShell 用户请将上面的 `source` 和 `cp -n` 两行分别替换
 .\.venv\Scripts\Activate.ps1
 if (!(Test-Path .env)) { Copy-Item ../.env.example .env }
 ```
-
-## 界面预览
-
-[![WelOPC 场景包页面，展示 Agent 工作流与输出示例](docs/readme/preview.png)](app/agent-vue)
-
-*仓库内置的 [Agent 场景包页面](web-dist/agent) 在浏览器中的画面。画面中的终端是页面自带的演示，未实际安装场景包。*
 
 ## 本地运行 AI HOT 前端
 
