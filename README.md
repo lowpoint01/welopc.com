@@ -4,7 +4,7 @@
 
 <p align="center"><strong>把 RSS、GitHub 和技术社区里的重复报道合并成一份 AI 日报，按独立开发者关心的场景筛选工具。</strong></p>
 
-<p align="center"><a href="#本地运行后端">快速开始</a>　·　<a href="#界面预览">场景包</a>　·　<a href="#筛选策略">筛选规则</a>　·　<a href="#生产部署参考">部署</a>　·　<a href="LICENSE">MIT</a></p>
+<p align="center"><a href="#本地运行后端">快速开始</a>　·　<a href="#界面预览">场景包</a>　·　<a href="#筛选策略">筛选规则</a>　·　<a href="#生产部署参考">部署</a>　·　<a href="#npm-开源项目">npm</a> · <a href="LICENSE">MIT</a></p>
 
 ## 界面预览
 
@@ -17,6 +17,17 @@
 | 今天有哪些值得关注的发布？ | **AI 日报** 按日期汇总模型、产品与开源项目的更新。 |
 | 同一条消息为什么只出现一次？ | **精选** 根据链接、标题和主题去重，再结合来源与时效排序。 |
 | 一个人做产品，哪些工具用得上？ | **OPC 栏目** 关注获客、内容制作和交付，**场景包** 展示具体工作流。 |
+
+## npm 开源项目
+
+| 源码 | npm 版本 | 用途 |
+| --- | --- | --- |
+| [@ai-welopc/cli](https://github.com/lowpoint01/ai-welopc-cli) | [0.1.4](https://www.npmjs.com/package/@ai-welopc/cli) | WelOPC 场景包安装器，支持列出场景包并为 Agent 工作目录安装所需文件。 |
+| [welopc-cli](https://github.com/lowpoint01/welopc-cli) | [0.1.1](https://www.npmjs.com/package/welopc-cli) | WelOPC 早期独立命令行工具，提供 AI 热点和自媒体场景包安装入口。 |
+| [@ai-welopc/opc-content-factory](https://github.com/lowpoint01/ai-welopc-opc-content-factory) | [0.1.0](https://www.npmjs.com/package/@ai-welopc/opc-content-factory) | 公众号图文内容工厂，从文章素材到 HTML 审稿页与草稿导入文件。 |
+| [@ai-welopc/opc-womenswear-tryon-video-factory](https://github.com/lowpoint01/ai-welopc-opc-womenswear-tryon-video-factory) | [0.1.0](https://www.npmjs.com/package/@ai-welopc/opc-womenswear-tryon-video-factory) | 女装试穿视频工作流，包含分镜提示、审核清单和成本估算工具。 |
+| [@ai-welopc/writing-method-scene-pack](https://github.com/lowpoint01/ai-welopc-writing-method-scene-pack) | [0.1.0](https://www.npmjs.com/package/@ai-welopc/writing-method-scene-pack) | 写作方法场景包，将 AI 选题、实测和复盘整理成可复用的写作模板。 |
+| [welopc-opc-drama-agent](https://github.com/lowpoint01/welopc-opc-drama-agent) | [0.1.0](https://www.npmjs.com/package/welopc-opc-drama-agent) | AI 短剧制作场景包，提供剧本、分镜、声音分层与交付检查模板。 |
 
 ## 本地运行后端
 
