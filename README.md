@@ -1,18 +1,14 @@
-# WelOPC
+<h1 align="center"><img src="docs/readme/cover.svg" width="100%" alt="WelOPC"/></h1>
 
-**面向独立开发者和一人公司的 AI 信息雷达。** 从 RSS、GitHub 和技术社区收集动态，合并重复报道，按频道筛选，再生成 AI 日报。
+<p align="center"><strong>把 RSS、GitHub 和技术社区里的重复报道合并成一份 AI 日报，按独立开发者关心的场景筛选工具。</strong></p>
 
-`Python 3.12+` · `SQLite` · `Vue 3` · `TypeScript` · `Vite` · [MIT](LICENSE)
+<p align="center"><a href="#本地运行后端">快速开始</a>　·　<a href="#界面预览">场景包</a>　·　<a href="#筛选策略">筛选规则</a>　·　<a href="#生产部署参考">部署</a>　·　<a href="LICENSE">MIT</a></p>
 
-[本地运行](#本地运行后端) · [工作台](#本地运行-ai-hot-前端) · [场景包](#本地运行-agent-场景包前端) · [筛选策略](#筛选策略) · [部署](#生产部署参考)
-
-## 从哪里开始
-
-| 目标 | 入口 |
+| 你想知道 | 从这里看 |
 | --- | --- |
-| 调整采集来源、排序或日报生成逻辑 | [Python 服务](app/src/ecom_research/aihot_service.py) |
-| 修改精选、日报和一人公司栏目 | [AI HOT 工作台](app/frontend-vue) |
-| 按使用场景浏览 Agent 工具 | [场景包前端](app/agent-vue) |
+| 今天有哪些值得关注的发布？ | **AI 日报** 按日期汇总模型、产品与开源项目的更新。 |
+| 同一条消息为什么只出现一次？ | **精选** 根据链接、标题和主题去重，再结合来源与时效排序。 |
+| 一个人做产品，哪些工具用得上？ | **OPC 栏目** 关注获客、内容制作和交付，**场景包** 展示具体工作流。 |
 
 ## 本地运行后端
 
@@ -36,6 +32,12 @@ Windows PowerShell 用户请将上面的 `source` 和 `cp -n` 两行分别替换
 .\.venv\Scripts\Activate.ps1
 if (!(Test-Path .env)) { Copy-Item ../.env.example .env }
 ```
+
+## 界面预览
+
+[![WelOPC 场景包页面，展示 Agent 工作流与输出示例](docs/readme/preview.png)](app/agent-vue)
+
+*仓库内置的 [Agent 场景包页面](web-dist/agent) 在浏览器中的画面。画面中的终端是页面自带的演示，未实际安装场景包。*
 
 ## 本地运行 AI HOT 前端
 
@@ -62,14 +64,16 @@ npm run dev
 ## 目录
 
 - `app/`：后端源码、Vue 前端源码、Agent 场景包源码、后台页面、配置模板与部署脚本。
-- `app/src/ecom_research/aihot_service.py`：AI HOT 后端服务入口，负责公开接口、后台接口、公众号动态采集、频道筛选、日报与模型增强。
-- `app/frontend-vue/`：AI HOT Vue 前端源码。
-- `app/agent-vue/`：Agent 场景包 Vue 前端源码。
+- [aihot_service.py](app/src/ecom_research/aihot_service.py)：AI HOT 后端服务入口，负责公开接口、后台接口、公众号动态采集、频道筛选、日报与模型增强。
+- [app/frontend-vue/](app/frontend-vue)：AI HOT Vue 前端源码。
+- [app/agent-vue/](app/agent-vue)：Agent 场景包 Vue 前端源码。
 - `app/admin-web/`：后台管理端静态页面。
 - `web-dist/`：当前服务器线上静态发布产物，可作为部署参考。
 - `.env.example`：运行环境变量模板，不包含任何真实密钥。
 
-## 功能模块
+<details>
+<summary>展开全部功能模块与数据来源</summary>
+
 
 WelOPC 当前包含一套完整的 AI 情报采集、筛选、展示和运营后台能力，核心目标是把分散的 AI / Agent / OPC 相关信号整理成可行动的信息流。
 
@@ -85,6 +89,8 @@ WelOPC 当前包含一套完整的 AI 情报采集、筛选、展示和运营后
 - **前端展示层**：AI HOT 和 Agent 场景包均提供已上线静态发布物，同时保留 Vue 源码，便于继续二开。
 - **定时更新链路**：支持通过定时任务周期性采集、导入、评分、生成频道视图并刷新前端接口数据。
 - **本地与生产两套形态**：`app/` 用于源码开发和服务部署，`web-dist/` 用于参考当前线上静态发布结果。
+
+</details>
 
 ## 筛选策略
 
