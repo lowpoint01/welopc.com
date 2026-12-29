@@ -1,6 +1,63 @@
 # WelOPC
 
-WelOPC 是一个围绕 Agent 生态和 OPC 场景包构建的 AI 信号雷达。当前仓库来自线上 `welopc.com` 已部署版本，包含 AI HOT 情报工作台、公众号爆文采集、OPC 一人公司筛选、Agent 场景包页面、后台管理端和部署脚本。
+**面向独立开发者和一人公司的 AI 信息雷达。** 从 RSS、GitHub 和技术社区收集动态，合并重复报道，按频道筛选，再生成 AI 日报。
+
+`Python 3.12+` · `SQLite` · `Vue 3` · `TypeScript` · `Vite` · [MIT](LICENSE)
+
+[本地运行](#本地运行后端) · [工作台](#本地运行-ai-hot-前端) · [场景包](#本地运行-agent-场景包前端) · [筛选策略](#筛选策略) · [部署](#生产部署参考)
+
+## 从哪里开始
+
+| 目标 | 入口 |
+| --- | --- |
+| 调整采集来源、排序或日报生成逻辑 | [Python 服务](app/src/ecom_research/aihot_service.py) |
+| 修改精选、日报和一人公司栏目 | [AI HOT 工作台](app/frontend-vue) |
+| 按使用场景浏览 Agent 工具 | [场景包前端](app/agent-vue) |
+
+## 本地运行后端
+
+后端需要 Python 3.12 或更高版本，两个前端需要 Node.js 和 npm。首次启动使用本地数据库，仓库不含线上文章数据。请在 `app/.env` 中配置所需服务，避免提交个人密钥。
+
+```bash
+git clone https://github.com/lowpoint01/welopc.com.git
+cd welopc.com/app
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip
+python -m pip install -e .
+cp -n ../.env.example .env
+python -m ecom_research.aihot_service init
+python -m ecom_research.aihot_service serve --host 127.0.0.1 --port 8790
+```
+
+Windows PowerShell 用户请将上面的 `source` 和 `cp -n` 两行分别替换为以下命令，保留原来的执行顺序。
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+if (!(Test-Path .env)) { Copy-Item ../.env.example .env }
+```
+
+## 本地运行 AI HOT 前端
+
+> [Vite 配置](app/frontend-vue/vite.config.ts) 默认将 `/ai-hot/api` 转发到 `https://welopc.com`。要连接刚启动的本地后端，请先把代理的 `target` 改为 `http://127.0.0.1:8790`，再启动 Vite。
+
+保持后端运行，另开终端，从仓库根目录执行以下命令。打开 Vite 输出的地址，页面路径为 `/ai-hot/`。
+
+```bash
+cd app/frontend-vue
+npm install
+npm run dev
+```
+
+## 本地运行 Agent 场景包前端
+
+这是独立的 Vue 应用。从仓库根目录启动，访问 Vite 输出地址下的 `/ai-hot/agent/`。
+
+```bash
+cd app/agent-vue
+npm install
+npm run dev
+```
 
 ## 目录
 
@@ -55,41 +112,6 @@ WelOPC 当前包含一套完整的 AI 情报采集、筛选、展示和运营后
 - DeepSeek、GitHub、公众号授权 Cookie、Token 或任何 API Key。
 - SQLite 数据库、WAL/SHM 文件、备份包和日志。
 - Python 虚拟环境、Node 依赖目录和缓存文件。
-
-## 本地运行后端
-
-```bash
-cd app
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -U pip
-python -m pip install -e .
-cp ../.env.example .env
-python -m ecom_research.aihot_service init
-python -m ecom_research.aihot_service serve --host 127.0.0.1 --port 8790
-```
-
-Windows PowerShell 可将激活命令换成：
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-## 本地运行 AI HOT 前端
-
-```bash
-cd app/frontend-vue
-npm install
-npm run dev
-```
-
-## 本地运行 Agent 场景包前端
-
-```bash
-cd app/agent-vue
-npm install
-npm run dev
-```
 
 ## 生产部署参考
 
